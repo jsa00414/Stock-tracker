@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SECOND — Live Stock Pulse</title>
+    <meta
+      name="description"
+      content="SECOND tracks market moves in real time — prices refresh every second."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="grid-fade"></div>
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="brand-lockup">
+        <span class="brand">SECOND</span>
+        <span class="live-pill" id="liveStatus">
+          <span class="live-dot" aria-hidden="true"></span>
+          LIVE · 1s
+        </span>
+      </div>
+      <p class="tagline">Market pulse that never sleeps.</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero-title">
+          Prices that breathe<br />
+          <span class="hero-accent">every second.</span>
+        </h1>
+        <p class="hero-copy">
+          Watch a curated board of major names tick in real time — simulated
+          live quotes for a continuous market pulse.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#board">Open the board</a>
+          <button class="btn btn-ghost" type="button" id="pauseBtn">
+            Pause ticks
+          </button>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <canvas id="pulseCanvas" width="1200" height="420"></canvas>
+        </div>
+      </section>
+
+      <section class="board-section" id="board" aria-labelledby="board-title">
+        <div class="section-head">
+          <div>
+            <h2 id="board-title">Live board</h2>
+            <p class="section-copy">
+              Quotes refresh once per second. Tap a row to pin focus.
+            </p>
+          </div>
+          <div class="clock-block">
+            <span class="clock-label">Last tick</span>
+            <time id="lastTick" class="clock-value">--:--:--</time>
+          </div>
+        </div>
+
+        <div class="board-toolbar">
+          <label class="search-field">
+            <span class="sr-only">Filter tickers</span>
+            <input
+              id="filterInput"
+              type="search"
+              placeholder="Filter ticker or name"
+              autocomplete="off"
+            />
+          </label>
+          <div class="sort-group" role="group" aria-label="Sort board">
+            <button class="chip is-active" type="button" data-sort="symbol">
+              Symbol
+            </button>
+            <button class="chip" type="button" data-sort="change">
+              % Change
+            </button>
+            <button class="chip" type="button" data-sort="price">Price</button>
+          </div>
+        </div>
+
+        <div class="board-meta">
+          <span id="stockCount">0 names</span>
+          <span id="marketBias">Bias —</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="board" aria-describedby="board-title">
+            <thead>
+              <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Last</th>
+                <th scope="col">Change</th>
+                <th scope="col">% Day</th>
+                <th scope="col">Spark</th>
+              </tr>
+            </thead>
+            <tbody id="boardBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        SECOND · Demo quotes use a realistic random-walk model and refresh every
+        second. Not investment advice.
+      </p>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "second-stock-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SECOND — live stock pulse updating every second",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "serve": "python3 -m http.server 4173"
+  }
+}
