@@ -34,15 +34,19 @@
         </div>
         <h1 id="brand-title" class="brand-title">SECOND</h1>
         <p class="hero-copy">
-          Prices that breathe every second — a curated board of major names
-          with simulated live quotes for a continuous market pulse.
+          Prices that breathe every second — Alpha Vantage quotes power the
+          board, with a one-second pulse between API syncs.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#board">Open the board</a>
           <button class="btn btn-ghost" type="button" id="pauseBtn">
             Pause ticks
           </button>
+          <button class="btn btn-ghost" type="button" id="syncBtn">
+            Sync quotes
+          </button>
         </div>
+        <p class="sync-status" id="syncStatus">Connecting to Alpha Vantage…</p>
         <div class="hero-visual" aria-hidden="true">
           <canvas id="pulseCanvas" width="1200" height="420"></canvas>
         </div>
@@ -53,7 +57,8 @@
           <div>
             <h2 id="board-title">Live board</h2>
             <p class="section-copy">
-              Quotes refresh once per second. Tap a row to pin focus.
+              Board pulses every second. Official quotes sync from Alpha Vantage
+              (free tier caches carefully). Tap a row to pin focus.
             </p>
           </div>
           <div class="clock-block">
@@ -107,8 +112,9 @@
 
     <footer class="site-footer">
       <p>
-        SECOND · Demo quotes use a realistic random-walk model and refresh every
-        second. Not investment advice.
+        SECOND · Market data via Alpha Vantage. Free keys are limited (~25
+        requests/day); the board pulses locally between syncs. Not investment
+        advice.
       </p>
     </footer>
 

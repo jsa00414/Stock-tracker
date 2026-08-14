@@ -180,6 +180,23 @@ main,
   animation: rise-in 1s ease 0.14s both;
 }
 
+.sync-status {
+  margin: 0.15rem 0 0;
+  max-width: 46rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  animation: rise-in 1.05s ease 0.18s both;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
 .btn {
   appearance: none;
   border: 1px solid transparent;
@@ -433,6 +450,27 @@ main,
   font-weight: 800;
   letter-spacing: -0.03em;
   font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.api-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(11, 110, 110, 0.28);
+  padding: 0.12rem 0.35rem;
+  background: rgba(11, 110, 110, 0.08);
+}
+
+.api-badge.is-fallback {
+  color: var(--ink-soft);
+  border-color: var(--line);
+  background: rgba(18, 32, 43, 0.04);
 }
 
 .name {
